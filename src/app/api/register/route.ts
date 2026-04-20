@@ -2,32 +2,80 @@ import { NextResponse } from "next/server";
 import type {
   RegistrationApiSuccess,
   RegistrationRequestBody,
+  SocialMediaPlatform,
 } from "@/types/registration";
+
+const SOCIAL_PLATFORMS = new Set<SocialMediaPlatform>([
+  "instagram",
+  "facebook",
+  "tiktok",
+  "youtube",
+  "x",
+  "shopee",
+  "lainnya",
+]);
+
+const GENDERS = new Set(["laki_laki", "perempuan", "lainnya"]);
+const PET_SPECIES = new Set([
+  "anjing",
+  "kucing",
+  "kelinci",
+  "burung",
+  "lainnya",
+]);
+const PET_GENDERS = new Set(["jantan", "betina", "tidak_diketahui"]);
 
 function isValidBody(
   b: Partial<RegistrationRequestBody>,
 ): b is RegistrationRequestBody {
-  return (
-    typeof b.email === "string" &&
-    b.email.length > 0 &&
-    typeof b.fullName === "string" &&
-    b.fullName.length > 0 &&
-    typeof b.phone === "string" &&
-    b.phone.length > 0 &&
-    typeof b.clinicName === "string" &&
-    b.clinicName.length > 0 &&
-    typeof b.noi === "string" &&
-    b.noi.length > 0 &&
-    typeof b.socialMedia === "string" &&
-    typeof b.royalCaninClub === "string" &&
-    typeof b.petTypes === "string" &&
-    typeof b.scrubSize === "string" &&
-    b.scrubSize.length > 0 &&
-    typeof b.agreedToPrivacy === "boolean" &&
-    b.agreedToPrivacy === true &&
-    typeof b.agreedToAdminOnly === "boolean" &&
-    b.agreedToAdminOnly === true
-  );
+  if (
+    typeof b.name !== "string" ||
+    b.name.length === 0 ||
+    typeof b.mobileNumber !== "string" ||
+    b.mobileNumber.length === 0 ||
+    typeof b.email !== "string" ||
+    b.email.length === 0 ||
+    typeof b.dateOfBirth !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(b.dateOfBirth) ||
+    typeof b.gender !== "string" ||
+    !GENDERS.has(b.gender) ||
+    typeof b.address !== "string" ||
+    b.address.length === 0 ||
+    typeof b.province !== "string" ||
+    b.province.length === 0 ||
+    typeof b.city !== "string" ||
+    b.city.length === 0 ||
+    !Array.isArray(b.socialMediaUsed) ||
+    !b.socialMediaUsed.every(
+      (x): x is SocialMediaPlatform =>
+        typeof x === "string" && SOCIAL_PLATFORMS.has(x as SocialMediaPlatform),
+    ) ||
+    typeof b.socialMediaUsername !== "string" ||
+    typeof b.shopeeUsername !== "string" ||
+    typeof b.petSpecies !== "string" ||
+    !PET_SPECIES.has(b.petSpecies) ||
+    typeof b.petGender !== "string" ||
+    !PET_GENDERS.has(b.petGender) ||
+    typeof b.petName !== "string" ||
+    b.petName.length === 0 ||
+    typeof b.petAge !== "number" ||
+    !Number.isFinite(b.petAge) ||
+    b.petAge < 1 ||
+    !Number.isInteger(b.petAge) ||
+    typeof b.agreedToPrivacy !== "boolean" ||
+    b.agreedToPrivacy !== true ||
+    typeof b.agreedToAdminOnly !== "boolean" ||
+    b.agreedToAdminOnly !== true
+  ) {
+    return false;
+  }
+
+  const mobileDigits = b.mobileNumber.replace(/\D/g, "");
+  if (mobileDigits.length < 10 || mobileDigits.length > 13) {
+    return false;
+  }
+
+  return true;
 }
 
 /**

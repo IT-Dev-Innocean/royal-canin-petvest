@@ -1,8 +1,8 @@
 'use client';
 
 import { Icon } from '@iconify/react';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { useMemo } from 'react';
 import { useRegistrationForm } from '@/context/RegistrationFormContext';
 import { PrivacySection } from '@/components/registration/PrivacySection';
 import { RoyalCaninLogo } from '@/components/registration/RoyalCaninLogo';
@@ -10,30 +10,48 @@ import {
   RegistrationStyledSelect,
   type RegistrationStyledOption,
 } from '@/components/registration/RegistrationStyledSelect';
+import {
+  INDONESIA_CITY_OPTIONS_BY_PROVINCE,
+  INDONESIA_PROVINCE_OPTIONS,
+} from '@/lib/indonesia-regions';
 import type {
-  PetTypeOption,
-  RegistrationRequestBody,
+  GenderOption,
+  PetGenderOption,
+  PetSpeciesOption,
+  SocialMediaPlatform,
 } from '@/types/registration';
 
-const ROYAL_CANIN_CLUB_OPTIONS: RegistrationStyledOption[] = [
-  { value: 'ya', label: 'Ya' },
-  { value: 'tidak', label: 'Tidak' },
+const GENDER_OPTIONS: RegistrationStyledOption[] = [
+  { value: 'laki_laki', label: 'Laki-laki' },
+  { value: 'perempuan', label: 'Perempuan' },
+  { value: 'lainnya', label: 'Lainnya' },
 ];
 
-const PET_TYPE_CHOICES: { value: PetTypeOption; label: string }[] = [
-  { value: 'kucing', label: 'Kucing' },
+const PET_SPECIES_OPTIONS: RegistrationStyledOption[] = [
   { value: 'anjing', label: 'Anjing' },
-  { value: 'tidak_punya', label: 'Tidak punya' },
+  { value: 'kucing', label: 'Kucing' },
+  { value: 'kelinci', label: 'Kelinci' },
+  { value: 'burung', label: 'Burung' },
+  { value: 'lainnya', label: 'Lainnya' },
 ];
 
-const SCRUB_SIZE_OPTIONS: RegistrationStyledOption[] = [
-  { value: 'S', label: 'S' },
-  { value: 'M', label: 'M' },
-  { value: 'L', label: 'L' },
-  { value: 'XL', label: 'XL' },
-  { value: 'XXL', label: 'XXL' },
-  { value: '3XL', label: '3XL' },
-  { value: '4XL', label: '4XL' },
+const PET_GENDER_OPTIONS: RegistrationStyledOption[] = [
+  { value: 'jantan', label: 'Jantan' },
+  { value: 'betina', label: 'Betina' },
+  { value: 'tidak_diketahui', label: 'Tidak diketahui' },
+];
+
+const SOCIAL_MEDIA_CHOICES: {
+  value: SocialMediaPlatform;
+  label: string;
+}[] = [
+  { value: 'instagram', label: 'Instagram' },
+  { value: 'facebook', label: 'Facebook' },
+  { value: 'tiktok', label: 'TikTok' },
+  { value: 'youtube', label: 'YouTube' },
+  { value: 'x', label: 'X (Twitter)' },
+  { value: 'shopee', label: 'Shopee' },
+  { value: 'lainnya', label: 'Lainnya' },
 ];
 
 const fieldInputClass =
@@ -58,10 +76,26 @@ function FieldLabel({
   );
 }
 
+function toggleSocialPlatform(
+  current: SocialMediaPlatform[],
+  key: SocialMediaPlatform,
+  checked: boolean
+): SocialMediaPlatform[] {
+  if (checked) {
+    return current.includes(key) ? current : [...current, key];
+  }
+  return current.filter((p) => p !== key);
+}
+
 export function RegistrationFormView() {
   const router = useRouter();
   const { form, setField, submit, submitting, submitError } =
     useRegistrationForm();
+
+  const cityOptions = useMemo(() => {
+    if (!form.province) return [];
+    return INDONESIA_CITY_OPTIONS_BY_PROVINCE[form.province] ?? [];
+  }, [form.province]);
 
   return (
     <main className='relative min-h-screen overflow-hidden pb-16'>
@@ -86,6 +120,56 @@ export function RegistrationFormView() {
           <div className='rounded-md border border-neutral-200/90 bg-white p-5 shadow-sm sm:p-6'>
             <div className='flex flex-col gap-5'>
               <div>
+                <FieldLabel htmlFor='name' required>
+                  Nama
+                </FieldLabel>
+                <input
+                  id='name'
+                  name='name'
+                  type='text'
+                  autoComplete='name'
+                  required
+                  value={form.name}
+                  onChange={(e) => setField('name', e.target.value)}
+                  placeholder='Nama lengkap'
+                  className={fieldInputClass}
+                />
+              </div>
+
+              <div>
+                <FieldLabel htmlFor='mobileNumber' required>
+                  Nomor ponsel
+                </FieldLabel>
+                <input
+                  id='mobileNumber'
+                  name='mobileNumber'
+                  type='tel'
+                  inputMode='numeric'
+                  autoComplete='tel'
+                  required
+                  minLength={10}
+                  maxLength={13}
+                  pattern='[0-9]{10,13}'
+                  title='Masukkan 10–13 digit angka'
+                  value={form.mobileNumber}
+                  onKeyDown={(e) => {
+                    if (
+                      e.key.length === 1 &&
+                      !/[0-9]/.test(e.key) &&
+                      !e.ctrlKey &&
+                      !e.metaKey
+                    )
+                      e.preventDefault();
+                  }}
+                  onChange={(e) =>
+                    setField('mobileNumber', e.target.value.replace(/\D/g, ''))
+                  }
+                  placeholder='Contoh: 08xxxxxxxxxx'
+                  className={fieldInputClass}
+                />
+              </div>
+
+              <div>
                 <FieldLabel htmlFor='email' required>
                   Email
                 </FieldLabel>
@@ -103,165 +187,127 @@ export function RegistrationFormView() {
               </div>
 
               <div>
-                <FieldLabel htmlFor='fullName' required>
-                  Nama Lengkap Dokter
-                </FieldLabel>
-                <p className='mb-1.5 text-xs leading-snug text-neutral-600'>
-                  Untuk penulisan nama di ID peserta &amp; sertifikat (Mohon
-                  pastikan agar tidak ada kesalahan pada penulisan gelar)
-                </p>
-                <input
-                  id='fullName'
-                  name='fullName'
-                  type='text'
-                  required
-                  value={form.fullName}
-                  onChange={(e) => setField('fullName', e.target.value)}
-                  placeholder='drh. Nama Lengkap'
-                  className={fieldInputClass}
-                />
-              </div>
-
-              <div>
-                <FieldLabel htmlFor='phone' required>
-                  Nomor WhatsApp
+                <FieldLabel htmlFor='dateOfBirth' required>
+                  Tanggal lahir
                 </FieldLabel>
                 <input
-                  id='phone'
-                  name='phone'
-                  type='tel'
-                  inputMode='numeric'
-                  autoComplete='tel'
+                  id='dateOfBirth'
+                  name='dateOfBirth'
+                  type='date'
                   required
-                  minLength={10}
-                  maxLength={13}
-                  pattern='[0-9]{10,13}'
-                  title='Masukkan 10–13 digit angka'
-                  value={form.phone}
-                  onKeyDown={(e) => {
-                    if (
-                      e.key.length === 1 &&
-                      !/[0-9]/.test(e.key) &&
-                      !e.ctrlKey &&
-                      !e.metaKey
-                    )
-                      e.preventDefault();
-                  }}
-                  onChange={(e) =>
-                    setField('phone', e.target.value.replace(/\D/g, ''))
-                  }
-                  placeholder='Nomor WhatsApp (contoh: 08xxxxxxxxxx)'
+                  value={form.dateOfBirth}
+                  onChange={(e) => setField('dateOfBirth', e.target.value)}
                   className={fieldInputClass}
                 />
               </div>
 
               <div>
-                <FieldLabel htmlFor='clinicName' required>
-                  Nama Klinik
-                </FieldLabel>
-                <input
-                  id='clinicName'
-                  name='clinicName'
-                  type='text'
-                  required
-                  value={form.clinicName}
-                  onChange={(e) => setField('clinicName', e.target.value)}
-                  placeholder='Nama klinik (contoh: Klinik ABC)'
-                  className={fieldInputClass}
-                />
-              </div>
-
-              <div>
-                <FieldLabel htmlFor='noi' required>
-                  Number Identification Outlet (NIO)
-                </FieldLabel>
-                <input
-                  id='noi'
-                  name='noi'
-                  type='text'
-                  inputMode='numeric'
-                  required
-                  value={form.noi}
-                  onKeyDown={(e) => {
-                    if (
-                      e.key.length === 1 &&
-                      !/[0-9]/.test(e.key) &&
-                      !e.ctrlKey &&
-                      !e.metaKey
-                    )
-                      e.preventDefault();
-                  }}
-                  onChange={(e) =>
-                    setField('noi', e.target.value.replace(/\D/g, ''))
-                  }
-                  placeholder='Nomor NIO (contoh: 1234567890)'
-                  className={fieldInputClass}
-                />
-              </div>
-
-              <div>
-                <FieldLabel htmlFor='socialMedia'>Akun Media Sosial</FieldLabel>
-                <input
-                  id='socialMedia'
-                  name='socialMedia'
-                  type='text'
-                  value={form.socialMedia}
-                  onChange={(e) => setField('socialMedia', e.target.value)}
-                  placeholder='@akun atau link (contoh: @royalcaninclub)'
-                  className={fieldInputClass}
-                />
-              </div>
-
-              <div>
-                <FieldLabel htmlFor='royalCaninClub' required>
-                  Apakah Anda sudah memiliki akun Royal Canin Club?
+                <FieldLabel htmlFor='gender' required>
+                  Jenis kelamin
                 </FieldLabel>
                 <RegistrationStyledSelect
-                  id='royalCaninClub'
-                  name='royalCaninClub'
-                  value={form.royalCaninClub}
+                  id='gender'
+                  name='gender'
+                  value={form.gender}
                   onValueChange={(v) =>
-                    setField('royalCaninClub', v as typeof form.royalCaninClub)
+                    setField('gender', v as GenderOption)
                   }
-                  options={ROYAL_CANIN_CLUB_OPTIONS}
-                  placeholder='Pilih opsi'
+                  options={GENDER_OPTIONS}
+                  placeholder='Pilih jenis kelamin'
+                />
+              </div>
+
+              <div>
+                <FieldLabel htmlFor='address' required>
+                  Alamat
+                </FieldLabel>
+                <textarea
+                  id='address'
+                  name='address'
+                  required
+                  rows={3}
+                  value={form.address}
+                  onChange={(e) => setField('address', e.target.value)}
+                  placeholder='Alamat lengkap'
+                  className={`${fieldInputClass} resize-y min-h-20`}
+                />
+              </div>
+
+              <div>
+                <FieldLabel htmlFor='province' required>
+                  Provinsi
+                </FieldLabel>
+                <RegistrationStyledSelect
+                  id='province'
+                  name='province'
+                  value={form.province}
+                  onValueChange={(v) => {
+                    setField('province', v);
+                    setField('city', '');
+                  }}
+                  options={INDONESIA_PROVINCE_OPTIONS}
+                  placeholder='Pilih provinsi'
+                />
+              </div>
+
+              <div>
+                <FieldLabel htmlFor='city' required>
+                  Kota / kabupaten
+                </FieldLabel>
+                <RegistrationStyledSelect
+                  id='city'
+                  name='city'
+                  value={form.city}
+                  onValueChange={(v) => setField('city', v)}
+                  options={cityOptions}
+                  disabled={!form.province || cityOptions.length === 0}
+                  placeholder={
+                    form.province
+                      ? 'Pilih kota atau kabupaten'
+                      : 'Pilih provinsi terlebih dahulu'
+                  }
                 />
               </div>
 
               <div
                 role='group'
-                aria-labelledby='pet-types-question'
+                aria-labelledby='social-used-heading'
                 className='min-w-0'>
                 <p
-                  id='pet-types-question'
+                  id='social-used-heading'
                   className='mb-1.5 block text-sm font-bold text-neutral-900'>
-                  Pilih hewan kesayangan yang Anda miliki di bawah ini?
-                  <span className='text-rc-red'> *</span>
+                  Media sosial yang digunakan
+                </p>
+                <p className='mb-2 text-xs text-neutral-600'>
+                  Boleh pilih lebih dari satu.
                 </p>
                 <div className='flex flex-col gap-2'>
-                  {PET_TYPE_CHOICES.map((opt) => {
-                    const selected = form.petTypes === opt.value;
+                  {SOCIAL_MEDIA_CHOICES.map((opt) => {
+                    const checked = form.socialMediaUsed.includes(opt.value);
                     return (
                       <label
                         key={opt.value}
-                        htmlFor={`petTypes-${opt.value}`}
+                        htmlFor={`social-${opt.value}`}
                         className={`flex cursor-pointer items-center gap-3 rounded-sm border px-3 py-2.5 text-sm font-medium transition ${
-                          selected
+                          checked
                             ? 'border-rc-red bg-red-50/60 text-neutral-900'
                             : 'border-neutral-300 bg-white text-neutral-900 hover:border-neutral-400'
                         }`}>
                         <input
-                          id={`petTypes-${opt.value}`}
-                          name='petTypes'
+                          id={`social-${opt.value}`}
+                          name='socialMediaUsed'
                           type='checkbox'
-                          checked={selected}
-                          onChange={(e) => {
-                            if (e.target.checked) {
-                              setField('petTypes', opt.value);
-                            } else if (selected) {
-                              setField('petTypes', 'kucing');
-                            }
-                          }}
+                          checked={checked}
+                          onChange={(e) =>
+                            setField(
+                              'socialMediaUsed',
+                              toggleSocialPlatform(
+                                form.socialMediaUsed,
+                                opt.value,
+                                e.target.checked
+                              )
+                            )
+                          }
                           className='rc-checkbox'
                         />
                         {opt.label}
@@ -271,40 +317,113 @@ export function RegistrationFormView() {
                 </div>
               </div>
 
-              <section className='space-y-3 border-t border-neutral-100 pt-5'>
-                <div>
-                  <h2 className='text-center text-sm font-bold text-rc-red'>
-                    Panduan ukuran scrub
-                  </h2>
-                  <p className='mt-1 text-center text-xs text-neutral-600'>
-                    Perhatikan size chart dengan baik
-                  </p>
-                </div>
-                <Image
-                  src='/assets/scrub-rc.jpeg'
-                  alt='Scrub Diagram'
-                  width={1100}
-                  height={400}
-                  className='w-full h-auto'
+              <div>
+                <FieldLabel htmlFor='socialMediaUsername'>
+                  Username media sosial
+                </FieldLabel>
+                <input
+                  id='socialMediaUsername'
+                  name='socialMediaUsername'
+                  type='text'
+                  value={form.socialMediaUsername}
+                  onChange={(e) =>
+                    setField('socialMediaUsername', e.target.value)
+                  }
+                  placeholder='Contoh: @nama_akun'
+                  className={fieldInputClass}
                 />
-              </section>
+              </div>
 
               <div>
-                <FieldLabel htmlFor='scrubSizeDropdown' required>
-                  Mohon untuk memilih ukuran Scrub dari list berikut?
+                <FieldLabel htmlFor='shopeeUsername'>
+                  Username Shopee
+                </FieldLabel>
+                <input
+                  id='shopeeUsername'
+                  name='shopeeUsername'
+                  type='text'
+                  value={form.shopeeUsername}
+                  onChange={(e) => setField('shopeeUsername', e.target.value)}
+                  placeholder='Username toko / akun Shopee'
+                  className={fieldInputClass}
+                />
+              </div>
+
+              <div>
+                <FieldLabel htmlFor='petSpecies' required>
+                  Jenis hewan peliharaan
                 </FieldLabel>
                 <RegistrationStyledSelect
-                  id='scrubSizeDropdown'
-                  name='scrubSize'
-                  value={form.scrubSize}
+                  id='petSpecies'
+                  name='petSpecies'
+                  value={form.petSpecies}
                   onValueChange={(v) =>
-                    setField(
-                      'scrubSize',
-                      v as RegistrationRequestBody['scrubSize']
-                    )
+                    setField('petSpecies', v as PetSpeciesOption)
                   }
-                  options={SCRUB_SIZE_OPTIONS}
-                  placeholder='Pilih ukuran scrub'
+                  options={PET_SPECIES_OPTIONS}
+                  placeholder='Pilih jenis'
+                />
+              </div>
+
+              <div>
+                <FieldLabel htmlFor='petGender' required>
+                  Gender hewan peliharaan
+                </FieldLabel>
+                <RegistrationStyledSelect
+                  id='petGender'
+                  name='petGender'
+                  value={form.petGender}
+                  onValueChange={(v) =>
+                    setField('petGender', v as PetGenderOption)
+                  }
+                  options={PET_GENDER_OPTIONS}
+                  placeholder='Pilih gender'
+                />
+              </div>
+
+              <div>
+                <FieldLabel htmlFor='petName' required>
+                  Nama hewan peliharaan
+                </FieldLabel>
+                <input
+                  id='petName'
+                  name='petName'
+                  type='text'
+                  required
+                  value={form.petName}
+                  onChange={(e) => setField('petName', e.target.value)}
+                  placeholder='Nama panggilan hewan'
+                  className={fieldInputClass}
+                />
+              </div>
+
+              <div>
+                <FieldLabel htmlFor='petAge' required>
+                  Usia hewan peliharaan (tahun)
+                </FieldLabel>
+                <input
+                  id='petAge'
+                  name='petAge'
+                  type='number'
+                  inputMode='numeric'
+                  min={1}
+                  step={1}
+                  required
+                  value={form.petAge > 0 ? form.petAge : ''}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    if (raw === '') {
+                      setField('petAge', 0);
+                      return;
+                    }
+                    const n = parseInt(raw, 10);
+                    setField(
+                      'petAge',
+                      Number.isFinite(n) && n > 0 ? n : 0
+                    );
+                  }}
+                  placeholder='Contoh: 2'
+                  className={fieldInputClass}
                 />
               </div>
             </div>

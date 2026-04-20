@@ -1,11 +1,15 @@
 "use client";
 
-import { SCRUB_SIZE_COLUMNS, SCRUB_TABLE_ROWS } from "@/lib/scrub-size-data";
-import { useRegistrationForm } from "@/context/RegistrationFormContext";
-import type { ScrubSize } from "@/types/registration";
+import { useState } from "react";
+import {
+  SCRUB_SIZE_COLUMNS,
+  SCRUB_TABLE_ROWS,
+  type ScrubSize,
+} from "@/lib/scrub-size-data";
 
+/** Standalone scrub reference UI (not wired to registration payload). */
 export function ScrubSizeSection() {
-  const { form, setField } = useRegistrationForm();
+  const [selected, setSelected] = useState<ScrubSize>("M");
 
   return (
     <div className="space-y-4">
@@ -43,12 +47,12 @@ export function ScrubSizeSection() {
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         {SCRUB_SIZE_COLUMNS.map((size) => {
-          const active = form.scrubSize === size;
+          const active = selected === size;
           return (
             <button
               key={size}
               type="button"
-              onClick={() => setField("scrubSize", size as ScrubSize)}
+              onClick={() => setSelected(size)}
               className={`min-w-[2.75rem] rounded-full border-2 px-3 py-2 text-sm font-semibold transition ${
                 active
                   ? "border-[#e2001a] bg-[#e2001a] text-white"

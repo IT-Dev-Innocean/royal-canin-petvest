@@ -1,4 +1,4 @@
-import type { ScrubSize } from "@/types/registration";
+export type ScrubSize = "S" | "M" | "L" | "XL" | "XXL" | "3XL" | "4XL";
 
 /** Reference measurements (cm) — illustrative; adjust when official chart is available. */
 export const SCRUB_SIZE_COLUMNS: ScrubSize[] = [

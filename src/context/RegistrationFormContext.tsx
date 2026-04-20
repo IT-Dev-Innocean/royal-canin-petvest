@@ -10,35 +10,34 @@ import {
 } from 'react';
 import { useRouter } from 'next/navigation';
 import { submitRegistration } from '@/lib/register-client';
-import type {
-  PetTypeOption,
-  RegistrationRequestBody,
-  RoyalCaninClubAnswer,
-  ScrubSize,
-} from '@/types/registration';
+import type { RegistrationRequestBody } from '@/types/registration';
 
 export const CONFIRMATION_STORAGE_KEY = 'vet_sym_2026_confirmation_v1';
 
 export interface ConfirmationSnapshot {
-  fullName: string;
+  name: string;
   email: string;
-  phone: string;
-  clinicName: string;
-  noi: string;
+  mobileNumber: string;
   registrationId: string;
   submittedAt: string;
 }
 
 const defaultForm: RegistrationRequestBody = {
+  name: '',
+  mobileNumber: '',
   email: '',
-  fullName: '',
-  phone: '',
-  clinicName: '',
-  noi: '',
-  socialMedia: '',
-  royalCaninClub: 'ya',
-  petTypes: 'kucing_anjing',
-  scrubSize: 'M',
+  dateOfBirth: '',
+  gender: '',
+  address: '',
+  province: '',
+  city: '',
+  socialMediaUsed: [],
+  socialMediaUsername: '',
+  shopeeUsername: '',
+  petSpecies: '',
+  petGender: '',
+  petName: '',
+  petAge: 0,
   agreedToPrivacy: false,
   agreedToAdminOnly: false,
 };
@@ -99,11 +98,9 @@ export function RegistrationFormProvider({
         return;
       }
       const snap: ConfirmationSnapshot = {
-        fullName: form.fullName,
+        name: form.name,
         email: form.email,
-        phone: form.phone,
-        clinicName: form.clinicName,
-        noi: form.noi,
+        mobileNumber: form.mobileNumber,
         registrationId: res.data.registrationId,
         submittedAt: res.data.submittedAt,
       };
@@ -147,4 +144,3 @@ export function useRegistrationForm() {
   }
   return ctx;
 }
-export type { RoyalCaninClubAnswer, PetTypeOption, ScrubSize };

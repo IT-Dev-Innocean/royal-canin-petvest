@@ -1,0 +1,241 @@
+import type { RegistrationStyledOption } from '@/components/registration/RegistrationStyledSelect';
+
+/** Province & city options for registration (expand as needed for backend parity). */
+export const INDONESIA_PROVINCE_OPTIONS: RegistrationStyledOption[] = [
+  { value: 'aceh', label: 'Aceh' },
+  { value: 'sumatera_utara', label: 'Sumatera Utara' },
+  { value: 'sumatera_barat', label: 'Sumatera Barat' },
+  { value: 'riau', label: 'Riau' },
+  { value: 'jambi', label: 'Jambi' },
+  { value: 'sumatera_selatan', label: 'Sumatera Selatan' },
+  { value: 'bengkulu', label: 'Bengkulu' },
+  { value: 'lampung', label: 'Lampung' },
+  { value: 'kepulauan_bangka_belitung', label: 'Kepulauan Bangka Belitung' },
+  { value: 'kepulauan_riau', label: 'Kepulauan Riau' },
+  { value: 'dki_jakarta', label: 'DKI Jakarta' },
+  { value: 'jawa_barat', label: 'Jawa Barat' },
+  { value: 'jawa_tengah', label: 'Jawa Tengah' },
+  { value: 'di_yogyakarta', label: 'DI Yogyakarta' },
+  { value: 'jawa_timur', label: 'Jawa Timur' },
+  { value: 'banten', label: 'Banten' },
+  { value: 'bali', label: 'Bali' },
+  { value: 'nusa_tenggara_barat', label: 'Nusa Tenggara Barat' },
+  { value: 'nusa_tenggara_timur', label: 'Nusa Tenggara Timur' },
+  { value: 'kalimantan_barat', label: 'Kalimantan Barat' },
+  { value: 'kalimantan_tengah', label: 'Kalimantan Tengah' },
+  { value: 'kalimantan_selatan', label: 'Kalimantan Selatan' },
+  { value: 'kalimantan_timur', label: 'Kalimantan Timur' },
+  { value: 'kalimantan_utara', label: 'Kalimantan Utara' },
+  { value: 'sulawesi_utara', label: 'Sulawesi Utara' },
+  { value: 'sulawesi_tengah', label: 'Sulawesi Tengah' },
+  { value: 'sulawesi_selatan', label: 'Sulawesi Selatan' },
+  { value: 'sulawesi_tenggara', label: 'Sulawesi Tenggara' },
+  { value: 'gorontalo', label: 'Gorontalo' },
+  { value: 'sulawesi_barat', label: 'Sulawesi Barat' },
+  { value: 'maluku', label: 'Maluku' },
+  { value: 'maluku_utara', label: 'Maluku Utara' },
+  { value: 'papua_barat', label: 'Papua Barat' },
+  { value: 'papua', label: 'Papua' },
+];
+
+const kota = (value: string, label: string): RegistrationStyledOption => ({
+  value,
+  label,
+});
+
+export const INDONESIA_CITY_OPTIONS_BY_PROVINCE: Record<
+  string,
+  RegistrationStyledOption[]
+> = {
+  aceh: [
+    kota('banda_aceh', 'Kota Banda Aceh'),
+    kota('langsa', 'Kota Langsa'),
+    kota('lhokseumawe', 'Kota Lhokseumawe'),
+    kota('sabang', 'Kota Sabang'),
+    kota('subulussalam', 'Kota Subulussalam'),
+    kota('lainnya_aceh', 'Lainnya'),
+  ],
+  sumatera_utara: [
+    kota('medan', 'Kota Medan'),
+    kota('pematangsiantar', 'Kota Pematang Siantar'),
+    kota('sibolga', 'Kota Sibolga'),
+    kota('tanjungbalai', 'Kota Tanjung Balai'),
+    kota('binjai', 'Kota Binjai'),
+    kota('lainnya_sumut', 'Lainnya'),
+  ],
+  sumatera_barat: [
+    kota('padang', 'Kota Padang'),
+    kota('bukittinggi', 'Kota Bukittinggi'),
+    kota('padang_panjang', 'Kota Padang Panjang'),
+    kota('payakumbuh', 'Kota Payakumbuh'),
+    kota('sawahlunto', 'Kota Sawahlunto'),
+    kota('lainnya_sumbar', 'Lainnya'),
+  ],
+  riau: [
+    kota('pekanbaru', 'Kota Pekanbaru'),
+    kota('dumai', 'Kota Dumai'),
+    kota('lainnya_riau', 'Lainnya'),
+  ],
+  jambi: [
+    kota('jambi_kota', 'Kota Jambi'),
+    kota('sungai_penuh', 'Kota Sungai Penuh'),
+    kota('lainnya_jambi', 'Lainnya'),
+  ],
+  sumatera_selatan: [
+    kota('palembang', 'Kota Palembang'),
+    kota('prabumulih', 'Kota Prabumulih'),
+    kota('lubuklinggau', 'Kota Lubuklinggau'),
+    kota('pagar_alam', 'Kota Pagar Alam'),
+    kota('lainnya_sumsel', 'Lainnya'),
+  ],
+  bengkulu: [
+    kota('bengkulu_kota', 'Kota Bengkulu'),
+    kota('lainnya_bengkulu', 'Lainnya'),
+  ],
+  lampung: [
+    kota('bandar_lampung', 'Kota Bandar Lampung'),
+    kota('metro', 'Kota Metro'),
+    kota('lainnya_lampung', 'Lainnya'),
+  ],
+  kepulauan_bangka_belitung: [
+    kota('pangkal_pinang', 'Kota Pangkal Pinang'),
+    kota('lainnya_babel', 'Lainnya'),
+  ],
+  kepulauan_riau: [
+    kota('batam', 'Kota Batam'),
+    kota('tanjung_pinang', 'Kota Tanjung Pinang'),
+    kota('lainnya_kepri', 'Lainnya'),
+  ],
+  dki_jakarta: [
+    kota('jakarta_pusat', 'Jakarta Pusat'),
+    kota('jakarta_utara', 'Jakarta Utara'),
+    kota('jakarta_barat', 'Jakarta Barat'),
+    kota('jakarta_selatan', 'Jakarta Selatan'),
+    kota('jakarta_timur', 'Jakarta Timur'),
+    kota('kepulauan_seribu', 'Kepulauan Seribu'),
+  ],
+  jawa_barat: [
+    kota('bandung_kota', 'Kota Bandung'),
+    kota('bekasi', 'Kota Bekasi'),
+    kota('bogor', 'Kota Bogor'),
+    kota('cimahi', 'Kota Cimahi'),
+    kota('cirebon', 'Kota Cirebon'),
+    kota('depok', 'Kota Depok'),
+    kota('sukabumi', 'Kota Sukabumi'),
+    kota('tasikmalaya', 'Kota Tasikmalaya'),
+    kota('lainnya_jabar', 'Lainnya'),
+  ],
+  jawa_tengah: [
+    kota('semarang', 'Kota Semarang'),
+    kota('magelang', 'Kota Magelang'),
+    kota('pekalongan', 'Kota Pekalongan'),
+    kota('salatiga', 'Kota Salatiga'),
+    kota('surakarta', 'Kota Surakarta'),
+    kota('tegal', 'Kota Tegal'),
+    kota('lainnya_jateng', 'Lainnya'),
+  ],
+  di_yogyakarta: [
+    kota('yogyakarta', 'Kota Yogyakarta'),
+    kota('lainnya_diy', 'Lainnya'),
+  ],
+  jawa_timur: [
+    kota('surabaya', 'Kota Surabaya'),
+    kota('malang', 'Kota Malang'),
+    kota('kediri', 'Kota Kediri'),
+    kota('blitar', 'Kota Blitar'),
+    kota('mojokerto', 'Kota Mojokerto'),
+    kota('probolinggo', 'Kota Probolinggo'),
+    kota('lainnya_jatim', 'Lainnya'),
+  ],
+  banten: [
+    kota('tangerang', 'Kota Tangerang'),
+    kota('tangerang_selatan', 'Kota Tangerang Selatan'),
+    kota('cilegon', 'Kota Cilegon'),
+    kota('serang', 'Kota Serang'),
+    kota('lainnya_banten', 'Lainnya'),
+  ],
+  bali: [
+    kota('denpasar', 'Kota Denpasar'),
+    kota('lainnya_bali', 'Lainnya'),
+  ],
+  nusa_tenggara_barat: [
+    kota('mataram', 'Kota Mataram'),
+    kota('bima', 'Kota Bima'),
+    kota('lainnya_ntb', 'Lainnya'),
+  ],
+  nusa_tenggara_timur: [
+    kota('kupang', 'Kota Kupang'),
+    kota('lainnya_ntt', 'Lainnya'),
+  ],
+  kalimantan_barat: [
+    kota('pontianak', 'Kota Pontianak'),
+    kota('singkawang', 'Kota Singkawang'),
+    kota('lainnya_kalbar', 'Lainnya'),
+  ],
+  kalimantan_tengah: [
+    kota('palangka_raya', 'Kota Palangka Raya'),
+    kota('lainnya_kalteng', 'Lainnya'),
+  ],
+  kalimantan_selatan: [
+    kota('banjarmasin', 'Kota Banjarmasin'),
+    kota('banjarbaru', 'Kota Banjarbaru'),
+    kota('lainnya_kalsel', 'Lainnya'),
+  ],
+  kalimantan_timur: [
+    kota('balikpapan', 'Kota Balikpapan'),
+    kota('samarinda', 'Kota Samarinda'),
+    kota('bontang', 'Kota Bontang'),
+    kota('lainnya_kaltim', 'Lainnya'),
+  ],
+  kalimantan_utara: [
+    kota('tarakan', 'Kota Tarakan'),
+    kota('lainnya_kaltara', 'Lainnya'),
+  ],
+  sulawesi_utara: [
+    kota('manado', 'Kota Manado'),
+    kota('bitung', 'Kota Bitung'),
+    kota('tomohon', 'Kota Tomohon'),
+    kota('lainnya_sulut', 'Lainnya'),
+  ],
+  sulawesi_tengah: [
+    kota('palu', 'Kota Palu'),
+    kota('lainnya_sulteng', 'Lainnya'),
+  ],
+  sulawesi_selatan: [
+    kota('makassar', 'Kota Makassar'),
+    kota('parepare', 'Kota Parepare'),
+    kota('palopo', 'Kota Palopo'),
+    kota('lainnya_sulsel', 'Lainnya'),
+  ],
+  sulawesi_tenggara: [
+    kota('kendari', 'Kota Kendari'),
+    kota('baubau', 'Kota Baubau'),
+    kota('lainnya_sultra', 'Lainnya'),
+  ],
+  gorontalo: [
+    kota('gorontalo_kota', 'Kota Gorontalo'),
+    kota('lainnya_gorontalo', 'Lainnya'),
+  ],
+  sulawesi_barat: [
+    kota('mamuju', 'Kab. Mamuju (utama)'),
+    kota('lainnya_sulbar', 'Lainnya'),
+  ],
+  maluku: [
+    kota('ambon', 'Kota Ambon'),
+    kota('tual', 'Kota Tual'),
+    kota('lainnya_maluku', 'Lainnya'),
+  ],
+  maluku_utara: [
+    kota('ternate', 'Kota Ternate'),
+    kota('tidore', 'Kota Tidore Kepulauan'),
+    kota('lainnya_malut', 'Lainnya'),
+  ],
+  papua_barat: [
+    kota('sorong', 'Kota Sorong'),
+    kota('lainnya_papua_barat', 'Lainnya'),
+  ],
+  papua: [
+    kota('jayapura', 'Kota Jayapura'),
+    kota('lainnya_papua', 'Lainnya'),
+  ],
+};

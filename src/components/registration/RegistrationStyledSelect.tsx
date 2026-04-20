@@ -15,6 +15,7 @@ type RegistrationStyledSelectProps = {
   options: RegistrationStyledOption[];
   placeholder?: string;
   name?: string;
+  disabled?: boolean;
 };
 
 const triggerClass =
@@ -30,11 +31,17 @@ export function RegistrationStyledSelect({
   options,
   placeholder = 'Pilih opsi',
   name,
+  disabled = false,
 }: RegistrationStyledSelectProps) {
   return (
-    <Select.Root value={value} onValueChange={onValueChange}>
+    <Select.Root
+      value={value || undefined}
+      onValueChange={onValueChange}
+      disabled={disabled}>
       {name ? <input type='hidden' name={name} value={value} readOnly /> : null}
-      <Select.Trigger id={id} className={triggerClass}>
+      <Select.Trigger
+        id={id}
+        className={`${triggerClass} disabled:cursor-not-allowed disabled:opacity-50`}>
         <Select.Value placeholder={placeholder} />
         <Select.Icon className='shrink-0 text-neutral-500'>
           <Icon icon='mdi:chevron-down' className='h-5 w-5' aria-hidden />

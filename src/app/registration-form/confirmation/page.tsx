@@ -45,7 +45,7 @@ export default function RegistrationConfirmationPage() {
 
         <div className='text-center text-neutral-800 mt-8'>
           <p className='text-lg font-bold'>
-            Halo, <span className='font-bold text-rc-red'>{data.fullName}</span>
+            Halo, <span className='font-bold text-rc-red'>{data.name}</span>
           </p>
           <p className='mt-3 text-sm leading-relaxed'>
             Terima kasih telah mendaftar untuk{' '}
@@ -62,23 +62,15 @@ export default function RegistrationConfirmationPage() {
         <ul className='space-y-2 rounded-2xl border border-neutral-200 bg-neutral-50 px-4 py-5 text-sm'>
           <li>
             <span className='text-neutral-500'>Nama: </span>
-            <span className='font-bold'>{data.fullName}</span>
+            <span className='font-bold'>{data.name}</span>
           </li>
           <li>
             <span className='text-neutral-500'>Email: </span>
             <span className='font-medium'>{data.email}</span>
           </li>
           <li>
-            <span className='text-neutral-500'>WhatsApp: </span>
-            <span className='font-medium'>{data.phone}</span>
-          </li>
-          <li>
-            <span className='text-neutral-500'>Klinik: </span>
-            <span className='font-medium'>{data.clinicName}</span>
-          </li>
-          <li>
-            <span className='text-neutral-500'>NIO: </span>
-            <span className='font-medium'>{data.noi}</span>
+            <span className='text-neutral-500'>Nomor ponsel: </span>
+            <span className='font-medium'>{data.mobileNumber}</span>
           </li>
         </ul>
 

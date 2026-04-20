@@ -2,27 +2,43 @@
  * API contract: registration payload (aligned with future Laravel API).
  * Field names use camelCase for JSON; backend may map to snake_case.
  */
-export type RoyalCaninClubAnswer = "ya" | "tidak";
 
-export type PetTypeOption =
-  | "kucing"
+export type GenderOption = "laki_laki" | "perempuan" | "lainnya";
+
+export type PetSpeciesOption =
   | "anjing"
-  | "kucing_anjing"
-  | "tidak_punya"
+  | "kucing"
+  | "kelinci"
+  | "burung"
   | "lainnya";
 
-export type ScrubSize = "S" | "M" | "L" | "XL" | "XXL" | "3XL" | "4XL";
+export type PetGenderOption = "jantan" | "betina" | "tidak_diketahui";
+
+export type SocialMediaPlatform =
+  | "instagram"
+  | "facebook"
+  | "tiktok"
+  | "youtube"
+  | "x"
+  | "shopee"
+  | "lainnya";
 
 export interface RegistrationRequestBody {
+  name: string;
+  mobileNumber: string;
   email: string;
-  fullName: string;
-  phone: string;
-  clinicName: string;
-  noi: string;
-  socialMedia: string;
-  royalCaninClub: RoyalCaninClubAnswer;
-  petTypes: PetTypeOption;
-  scrubSize: ScrubSize;
+  dateOfBirth: string;
+  gender: GenderOption | "";
+  address: string;
+  province: string;
+  city: string;
+  socialMediaUsed: SocialMediaPlatform[];
+  socialMediaUsername: string;
+  shopeeUsername: string;
+  petSpecies: PetSpeciesOption | "";
+  petGender: PetGenderOption | "";
+  petName: string;
+  petAge: number;
   agreedToPrivacy: boolean;
   agreedToAdminOnly: boolean;
 }
