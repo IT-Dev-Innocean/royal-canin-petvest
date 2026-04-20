@@ -17,13 +17,13 @@ export default function RegistrationConfirmationPage() {
   useEffect(() => {
     const raw = sessionStorage.getItem(CONFIRMATION_STORAGE_KEY);
     if (!raw) {
-      router.replace('/registration-form');
+      router.replace('/register');
       return;
     }
     try {
       setData(JSON.parse(raw) as ConfirmationSnapshot);
     } catch {
-      router.replace('/registration-form');
+      router.replace('/register');
     }
   }, [router]);
 
@@ -50,7 +50,7 @@ export default function RegistrationConfirmationPage() {
           <p className='mt-3 text-sm leading-relaxed'>
             Terima kasih telah mendaftar untuk{' '}
             <span className='font-semibold text-rc-red'>
-              Royal Canin Vet Symposium 2026
+              Royal Canin PETFEST 2026
             </span>
             . Data Anda sedang diproses.
           </p>
@@ -74,7 +74,7 @@ export default function RegistrationConfirmationPage() {
           </li>
         </ul>
 
-        <p className='text-center text-sm leading-relaxed text-neutral-700'>
+        {/* <p className='text-center text-sm leading-relaxed text-neutral-700'>
           Konfirmasi akan dikirim melalui email dan WhatsApp menjelang tanggal{' '}
           <span className='font-semibold'>15 April 2026</span>. Untuk pertanyaan
           administrasi hubungi{' '}
@@ -84,11 +84,11 @@ export default function RegistrationConfirmationPage() {
             0813-1314-1546
           </a>
           .
-        </p>
+        </p> */}
 
         <div className='flex justify-center pt-2'>
           <Link
-            href='/'
+            href='/register'
             className='rounded-full bg-rc-red px-12 py-3.5 text-base font-semibold text-white shadow-md transition hover:bg-[#c40016]'>
             Beranda
           </Link>

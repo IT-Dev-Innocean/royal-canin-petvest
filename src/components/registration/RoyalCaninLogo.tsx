@@ -10,9 +10,9 @@ export function RoyalCaninLogo({ className = '' }: { className?: string }) {
         alt='Vet Symposium 2026'
         width={1024}
         height={391}
-        className='h-auto w-[min(260px,88vw)] object-contain'
+        className='h-auto w-[min(220px,88vw)] object-contain'
         priority
-        sizes='(max-width: 640px) 88vw, 260px'
+        sizes='(max-width: 640px) 88vw, 220px'
       />
     </div>
   );

@@ -107,7 +107,7 @@ export function RegistrationFormProvider({
       if (typeof window !== 'undefined') {
         sessionStorage.setItem(CONFIRMATION_STORAGE_KEY, JSON.stringify(snap));
       }
-      router.push('/registration-form/confirmation');
+      router.push('/register/confirmation');
     } catch {
       setSubmitError('Terjadi kesalahan jaringan. Silakan coba lagi.');
     } finally {

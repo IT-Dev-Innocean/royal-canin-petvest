@@ -24,7 +24,6 @@ import type {
 const GENDER_OPTIONS: RegistrationStyledOption[] = [
   { value: 'laki_laki', label: 'Laki-laki' },
   { value: 'perempuan', label: 'Perempuan' },
-  { value: 'lainnya', label: 'Lainnya' },
 ];
 
 const PET_SPECIES_OPTIONS: RegistrationStyledOption[] = [
@@ -111,6 +110,13 @@ export function RegistrationFormView() {
       <div className='relative mx-auto flex max-w-lg flex-col gap-6 px-4 pb-8 pt-8'>
         <RoyalCaninLogo className='mb-2' />
 
+        <header className='text-center'>
+          <h1 className='mt-1 text-2xl font-bold text-rc-red'>PETFEST 2026</h1>
+          <p className='text-base font-semibold text-neutral-600'>
+            Form Pendaftaran
+          </p>
+        </header>
+
         <form
           className='flex flex-col gap-4'
           onSubmit={(e) => {
@@ -121,7 +127,7 @@ export function RegistrationFormView() {
             <div className='flex flex-col gap-5'>
               <div>
                 <FieldLabel htmlFor='name' required>
-                  Nama
+                  Nama Lengkap
                 </FieldLabel>
                 <input
                   id='name'
@@ -131,14 +137,14 @@ export function RegistrationFormView() {
                   required
                   value={form.name}
                   onChange={(e) => setField('name', e.target.value)}
-                  placeholder='Nama lengkap'
+                  placeholder='Masukkan Nama Lengkap'
                   className={fieldInputClass}
                 />
               </div>
 
               <div>
                 <FieldLabel htmlFor='mobileNumber' required>
-                  Nomor ponsel
+                  Nomor Telepon
                 </FieldLabel>
                 <input
                   id='mobileNumber'
@@ -164,7 +170,7 @@ export function RegistrationFormView() {
                   onChange={(e) =>
                     setField('mobileNumber', e.target.value.replace(/\D/g, ''))
                   }
-                  placeholder='Contoh: 08xxxxxxxxxx'
+                  placeholder='Masukkan Nomor Telepon (08xxxxxxxxxx)'
                   className={fieldInputClass}
                 />
               </div>
@@ -181,14 +187,14 @@ export function RegistrationFormView() {
                   required
                   value={form.email}
                   onChange={(e) => setField('email', e.target.value)}
-                  placeholder='nama@email.com'
+                  placeholder='Masukkan Email (nama@email.com)'
                   className={fieldInputClass}
                 />
               </div>
 
               <div>
                 <FieldLabel htmlFor='dateOfBirth' required>
-                  Tanggal lahir
+                  Tanggal Lahir
                 </FieldLabel>
                 <input
                   id='dateOfBirth'
@@ -203,33 +209,15 @@ export function RegistrationFormView() {
 
               <div>
                 <FieldLabel htmlFor='gender' required>
-                  Jenis kelamin
+                  Jenis Kelamin
                 </FieldLabel>
                 <RegistrationStyledSelect
                   id='gender'
                   name='gender'
                   value={form.gender}
-                  onValueChange={(v) =>
-                    setField('gender', v as GenderOption)
-                  }
+                  onValueChange={(v) => setField('gender', v as GenderOption)}
                   options={GENDER_OPTIONS}
-                  placeholder='Pilih jenis kelamin'
-                />
-              </div>
-
-              <div>
-                <FieldLabel htmlFor='address' required>
-                  Alamat
-                </FieldLabel>
-                <textarea
-                  id='address'
-                  name='address'
-                  required
-                  rows={3}
-                  value={form.address}
-                  onChange={(e) => setField('address', e.target.value)}
-                  placeholder='Alamat lengkap'
-                  className={`${fieldInputClass} resize-y min-h-20`}
+                  placeholder='Pilih Jenis Kelamin'
                 />
               </div>
 
@@ -252,7 +240,7 @@ export function RegistrationFormView() {
 
               <div>
                 <FieldLabel htmlFor='city' required>
-                  Kota / kabupaten
+                  Kota / Kabupaten
                 </FieldLabel>
                 <RegistrationStyledSelect
                   id='city'
@@ -266,6 +254,22 @@ export function RegistrationFormView() {
                       ? 'Pilih kota atau kabupaten'
                       : 'Pilih provinsi terlebih dahulu'
                   }
+                />
+              </div>
+
+              <div>
+                <FieldLabel htmlFor='address' required>
+                  Alamat Lengkap
+                </FieldLabel>
+                <textarea
+                  id='address'
+                  name='address'
+                  required
+                  rows={3}
+                  value={form.address}
+                  onChange={(e) => setField('address', e.target.value)}
+                  placeholder='Masukkan Alamat Lengkap'
+                  className={`${fieldInputClass} resize-y min-h-20`}
                 />
               </div>
 
@@ -319,7 +323,7 @@ export function RegistrationFormView() {
 
               <div>
                 <FieldLabel htmlFor='socialMediaUsername'>
-                  Username media sosial
+                  Username Media Sosial
                 </FieldLabel>
                 <input
                   id='socialMediaUsername'
@@ -344,14 +348,14 @@ export function RegistrationFormView() {
                   type='text'
                   value={form.shopeeUsername}
                   onChange={(e) => setField('shopeeUsername', e.target.value)}
-                  placeholder='Username toko / akun Shopee'
+                  placeholder='Masukkan Username Akun Shopee'
                   className={fieldInputClass}
                 />
               </div>
 
               <div>
                 <FieldLabel htmlFor='petSpecies' required>
-                  Jenis hewan peliharaan
+                  Jenis Hewan Peliharaan
                 </FieldLabel>
                 <RegistrationStyledSelect
                   id='petSpecies'
@@ -361,13 +365,13 @@ export function RegistrationFormView() {
                     setField('petSpecies', v as PetSpeciesOption)
                   }
                   options={PET_SPECIES_OPTIONS}
-                  placeholder='Pilih jenis'
+                  placeholder='Pilih Jenis Hewan Peliharaan'
                 />
               </div>
 
               <div>
                 <FieldLabel htmlFor='petGender' required>
-                  Gender hewan peliharaan
+                  Gender Hewan Peliharaan
                 </FieldLabel>
                 <RegistrationStyledSelect
                   id='petGender'
@@ -377,13 +381,13 @@ export function RegistrationFormView() {
                     setField('petGender', v as PetGenderOption)
                   }
                   options={PET_GENDER_OPTIONS}
-                  placeholder='Pilih gender'
+                  placeholder='Pilih Gender Hewan Peliharaan'
                 />
               </div>
 
               <div>
                 <FieldLabel htmlFor='petName' required>
-                  Nama hewan peliharaan
+                  Nama Hewan Peliharaan
                 </FieldLabel>
                 <input
                   id='petName'
@@ -392,14 +396,14 @@ export function RegistrationFormView() {
                   required
                   value={form.petName}
                   onChange={(e) => setField('petName', e.target.value)}
-                  placeholder='Nama panggilan hewan'
+                  placeholder='Masukkan Nama Hewan Peliharaan'
                   className={fieldInputClass}
                 />
               </div>
 
               <div>
                 <FieldLabel htmlFor='petAge' required>
-                  Usia hewan peliharaan (tahun)
+                  Usia Hewan Peliharaan (Tahun)
                 </FieldLabel>
                 <input
                   id='petAge'
@@ -417,12 +421,9 @@ export function RegistrationFormView() {
                       return;
                     }
                     const n = parseInt(raw, 10);
-                    setField(
-                      'petAge',
-                      Number.isFinite(n) && n > 0 ? n : 0
-                    );
+                    setField('petAge', Number.isFinite(n) && n > 0 ? n : 0);
                   }}
-                  placeholder='Contoh: 2'
+                  placeholder='Masukkan Usia Hewan Peliharaan (Tahun)'
                   className={fieldInputClass}
                 />
               </div>
@@ -452,12 +453,6 @@ export function RegistrationFormView() {
               ) : (
                 'Kirim'
               )}
-            </button>
-            <button
-              type='button'
-              onClick={() => router.push('/')}
-              className='w-full max-w-xs cursor-pointer rounded-full border-2 border-rc-red bg-white px-8 py-3.5 text-base font-semibold text-rc-red transition hover:bg-red-50'>
-              Kembali
             </button>
           </div>
         </form>
